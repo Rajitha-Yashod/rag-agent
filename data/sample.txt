@@ -1,0 +1,17 @@
+LangChain is an open-source framework designed to help developers build applications powered by large language models (LLMs). 
+
+It provides tools for:
+- Creating chains: sequences of calls to LLMs or other tools.
+- Building agents: LLMs that can decide which actions or tools to use.
+- Retrieval-Augmented Generation (RAG): using external documents to provide more accurate answers.
+
+LangChain supports multiple LLMs, including OpenAI’s GPT models, and integrates with vector databases like FAISS, Chroma, or Pinecone for document retrieval.
+
+A typical workflow involves:
+1. Loading documents (PDF, TXT, or web content).
+2. Splitting them into smaller chunks.
+3. Creating embeddings for each chunk.
+4. Storing embeddings in a vector store.
+5. Running queries via an agent that can retrieve relevant chunks and answer user questions.
+
+This architecture allows developers to build smart assistants, research agents, or any application that leverages LLMs with external knowledge.
