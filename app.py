@@ -1,5 +1,3 @@
-# app.py
-
 from document_loader import load_and_split_document
 from vector_store import create_vector_store
 from tools import create_document_search_tool
