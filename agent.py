@@ -1,23 +1,72 @@
-# agent.py
+from langchain_core.runnables import RunnablePassthrough
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_openai import ChatOpenAI
 
-from langchain.agents import initialize_agent
-from langchain.chat_models import ChatOpenAI
 
 def create_agent(tools):
     """
-    Initialize a LangChain agent with the given tools.
+    Initialize a simple RAG chain with retrieval capabilities.
 
     Args:
         tools (list): List of LangChain Tool objects.
 
     Returns:
-        Initialized agent instance.
+        Runnable chain instance.
     """
-    llm = ChatOpenAI(temperature=0)
-    agent = initialize_agent(
-        tools=tools,
-        llm=llm,
-        agent="zero-shot-react-description",
-        verbose=True
+
+    # --------------------------------------------------
+    # Initialize LLM
+    # --------------------------------------------------
+    llm = ChatOpenAI(
+        temperature=0,
+        model="gpt-3.5-turbo"
     )
-    return agent
+
+    # --------------------------------------------------
+    # Extract retriever tool
+    # --------------------------------------------------
+    retriever_tool = tools[0]
+
+    # --------------------------------------------------
+    # Prompt template
+    # --------------------------------------------------
+    prompt = ChatPromptTemplate.from_template(
+        """
+        Use the following context to answer the question.
+
+        Context:
+        {context}
+
+        Question:
+        {question}
+
+        Answer:
+        """
+    )
+
+    # --------------------------------------------------
+    # Document retrieval logic
+    # --------------------------------------------------
+    def retrieve_docs(input_dict):
+        query = input_dict["question"]
+        docs = retriever_tool.func(query)
+
+        return "\n\n".join(
+            doc.page_content for doc in docs
+        )
+
+    # --------------------------------------------------
+    # Build RAG chain
+    # --------------------------------------------------
+    chain = (
+        {
+            "context": retrieve_docs,
+            "question": RunnablePassthrough(),
+        }
+        | prompt
+        | llm
+        | StrOutputParser()
+    )
+
+    return chain

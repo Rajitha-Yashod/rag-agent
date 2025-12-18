@@ -1,27 +1,33 @@
-# document_loader.py
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from langchain.document_loaders.text import TextLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
 
-def load_and_split_document(file_path):
+def load_and_split_document(file_path: str):
     """
-    Loads a text document and splits it into smaller chunks.
+    Load a text document and split it into smaller chunks.
 
     Args:
         file_path (str): Path to the text file.
 
     Returns:
-        List of document chunks.
+        list: List of split Document objects.
     """
-    # Load the document
-    loader = TextLoader(file_path, encoding='utf-8')
+
+    # --------------------------------------------------
+    # Load document
+    # --------------------------------------------------
+    loader = TextLoader(
+        file_path=file_path,
+        encoding="utf-8"
+    )
     documents = loader.load()
 
-    # Split document into smaller chunks
-    text_splitter = RecursiveCharacterTextSplitter(
+    # --------------------------------------------------
+    # Split document into chunks
+    # --------------------------------------------------
+    splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
         chunk_overlap=50
     )
-    split_docs = text_splitter.split_documents(documents)
 
-    return split_docs
+    return splitter.split_documents(documents)

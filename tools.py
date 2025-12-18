@@ -1,19 +1,15 @@
-# tools.py
+# from langchain_core.tools import Tool
 
-from langchain.agents import Tool
+from langchain_core.tools import Tool
+
 
 def create_document_search_tool(retriever):
     """
-    Wraps a retriever into a LangChain Tool.
-
-    Args:
-        retriever: LangChain retriever instance.
-
-    Returns:
-        Tool object for agent use.
+    Create a tool for document search using a retriever.
     """
+
     return Tool(
-        name="Document Search",
-        func=retriever.run,
-        description="Use this tool to answer questions based on uploaded documents."
+        name="document_search",
+        description="Search through the document to find relevant information.",
+        func=retriever.invoke,
     )

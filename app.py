@@ -40,5 +40,7 @@ while True:
         print("Goodbye 👋")
         break
 
-    response = agent.run(query)
-    print("\nAgent:", response)
+    response = agent.invoke({"question": query})
+    answer = response.get("output", response)
+    print(f"🤖 {answer}")
+    #print("\nAgent:", response)
